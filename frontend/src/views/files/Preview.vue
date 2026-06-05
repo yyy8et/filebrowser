@@ -542,6 +542,8 @@ export default {
       this.fullSize = !this.fullSize;
     },
     close() {
+      // Remember the file we are leaving so the listing re-selects it after reload.
+      mutations.setSelectPathAfterLoad(state.req?.path);
       mutations.replaceRequest({}); // Reset request data
       let uri = url.removeLastDir(state.route.path) + "/";
       this.$router.push({ path: uri });
@@ -584,6 +586,8 @@ export default {
     },
     /** Same navigation as header “back” in preview (Default.vue performNavigation). */
     exitPreviewFromImageGesture() {
+      // Remember the file we are leaving so the listing re-selects it after reload.
+      mutations.setSelectPathAfterLoad(state.req?.path);
       mutations.closeHovers();
       if (state.previousHistoryItem?.name) {
         url.goToItem(

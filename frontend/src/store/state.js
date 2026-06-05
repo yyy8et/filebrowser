@@ -112,6 +112,9 @@ export const state = reactive({
   reload: false,
   selected: [],
   lastSelectedIndex: null,
+  // Path of the file to re-select once the next directory listing loads
+  // (set when closing a preview so the file stays highlighted on return).
+  selectPathAfterLoad: null,
   multiple: false,
   upload: {
     uploads: {},

@@ -173,6 +173,7 @@ export interface StoreState {
   reload: boolean;
   selected: any[];
   lastSelectedIndex: number | null;
+  selectPathAfterLoad: string | null;
   multiple: boolean;
   upload: {
     uploads: any;

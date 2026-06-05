@@ -543,6 +543,9 @@ export const mutations = {
     state.lastSelectedIndex = index;
     emitStateChanged();
   },
+  setSelectPathAfterLoad: (value) => {
+    state.selectPathAfterLoad = value || null;
+  },
   setRaw: (value) => {
     if (value === state.previewRaw) {
       return;
@@ -639,6 +642,16 @@ export const mutations = {
       item.index = index;
       return item;
     })
+
+    // Re-select a file we are returning to (e.g. after closing its preview) once its
+    // directory listing has been rebuilt. Consume the marker so it only applies once.
+    if (state.selectPathAfterLoad) {
+      const target = value.items.find((item) => item.path === state.selectPathAfterLoad);
+      state.selectPathAfterLoad = null;
+      if (target) {
+        state.selected = [target.index];
+      }
+    }
 
     state.req = value;
     emitStateChanged();

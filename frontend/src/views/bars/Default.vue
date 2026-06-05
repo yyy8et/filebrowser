@@ -278,6 +278,8 @@ export default {
           return;
         }
         if (getters.isPreviewView()) {
+          // Remember the file we are leaving so the listing re-selects it after reload.
+          mutations.setSelectPathAfterLoad(state.req?.path);
           if (state.previousHistoryItem?.name) {
             url.goToItem(state.previousHistoryItem.source, state.previousHistoryItem.path, state.previousHistoryItem, false, state.previousHistoryItem.isShare);
             return;
