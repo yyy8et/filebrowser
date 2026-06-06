@@ -543,6 +543,10 @@ export const mutations = {
     state.lastSelectedIndex = index;
     emitStateChanged();
   },
+  setSelected: (value) => {
+    state.selected = value;
+    emitStateChanged();
+  },
   setRaw: (value) => {
     if (value === state.previewRaw) {
       return;
