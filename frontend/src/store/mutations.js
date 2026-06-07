@@ -543,9 +543,6 @@ export const mutations = {
     state.lastSelectedIndex = index;
     emitStateChanged();
   },
-  setSelectPathAfterLoad: (value) => {
-    state.selectPathAfterLoad = value || null;
-  },
   setRaw: (value) => {
     if (value === state.previewRaw) {
       return;
